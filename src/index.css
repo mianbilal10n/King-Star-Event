@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --bg-midnight: #0a1230;
+  --bg-sapphire: #16285c;
+  --bg-ivory: #fbf8f0;
+  --gold-primary: #d4af5f;
+  --gold-light: #f2dc9b;
+  --gold-deep: #9c762c;
+  --silver-ice: #c9d2e6;
+  --ruby-accent: #8e1b3a;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: #0a1230;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0a1230;
+  color: #fbf8f0;
+  overflow-x: hidden;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-urdu), var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+/* Metallic gold foil gradient & subtle shimmer */
+.gold-foil-text {
+  background: linear-gradient(
+    115deg,
+    #b68c3a 0%,
+    #e8cd82 28%,
+    #fff4cc 48%,
+    #d4af5f 68%,
+    #9f772a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gold-foil-bg {
+  background: linear-gradient(
+    135deg,
+    #b88e3b 0%,
+    #e6cb81 45%,
+    #d4af5f 75%,
+    #a57c2d 100%
+  );
+}
+
+/* Subtle architectural film grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Very low-opacity Rub el Hizb geometric lattice */
+.rub-el-hizb-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF5F' stroke-width='0.75' stroke-opacity='0.09'%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.rub-el-hizb-pattern-ivory {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2316285C' stroke-width='0.75' stroke-opacity='0.05'%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Deep celestial gradient for dark sections */
+.starfield-gradient {
+  background: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgba(22, 40, 92, 0.72) 0%,
+      rgba(10, 18, 48, 0.96) 68%,
+      #0a1230 100%
+    ),
+    #0a1230;
+}
+
+/* Outlined editorial display stroke */
+.text-stroke-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 175, 95, 0.55);
+}
+
+.text-stroke-gold-subtle {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 175, 95, 0.28);
+}
+
+/* Arch mask silhouette */
+.arch-mask {
+  border-radius: 9999px 9999px 14px 14px;
+}
+
+/* Marquee keyframes */
+@keyframes marqueeTrack {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeTrack 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle WhatsApp bounce every 6 seconds */
+@keyframes whatsappBounce {
+  0%,
+  82%,
+  100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  94% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-wa-bounce {
+  animation: whatsappBounce 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes waRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.animate-wa-ring {
+  animation: waRingPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom desktop cursor hide native only when custom cursor active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-foil-text,
+  .animate-marquee,
+  .animate-wa-bounce,
+  .animate-wa-ring {
+    animation: none !important;
+  }
+}

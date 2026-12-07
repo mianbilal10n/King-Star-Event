@@ -1,0 +1,8 @@
+{
+  "name": "King Star Event Planner",
+  "description": "Luxury wedding planning, stage and floral decor, lighting design, and bespoke event management in Faisalabad, Punjab, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
